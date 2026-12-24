@@ -1,0 +1,100 @@
+:root {
+  font: 500 14px/1.5 "Manrope Variable", sans-serif;
+  color: #172f2b;
+  background: #f7f9f8;
+  --primary: #183f36;
+  --muted: #58706a;
+  --line: #dce5e1;
+}
+* { box-sizing: border-box }
+body, h1, h2, dl, dd { margin: 0 }
+button, input, select, textarea { font: inherit; color: inherit; min-width: 0 }
+button { border: 0; background: transparent; padding: 0; cursor: pointer; font-weight: 700 }
+button:disabled { opacity: .65; cursor: wait }
+:focus-visible { outline: 3px solid #289c87; outline-offset: 3px }
+svg { flex-shrink: 0; width: 18px; height: 18px; stroke-width: 1.8 }
+.wrap { width: min(94%, 1330px); margin: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.toolbar, .logo, .search, .primary, .row, h2, dt, .icon { display: flex; align-items: center; gap: 9px }
+.toolbar { padding: 17px 0; gap: 16px }
+.logo { margin-right: auto; font-size: 22px; font-weight: 850; letter-spacing: -.9px }
+.logo svg { width: 35px; height: 35px; padding: 6px; background: #c6f38a; border-radius: 10px }
+input, select, textarea {
+  width: 100%; padding: 10px 12px; border-radius: 9px; border: 1px solid #c9d6d1;
+  background: white; font-weight: 500;
+}
+.search { position: relative; width: min(290px, 42%) }
+.search svg { position: absolute; left: 13px; color: var(--muted) }
+.search input { padding-left: 39px; background: #f7f9f8; border-color: var(--line) }
+.primary { justify-content: center; padding: 11px 17px; color: white; background: var(--primary); border-radius: 9px }
+.primary:hover { background: #236053 }
+.row { justify-content: space-between }
+.heading { margin: 32px 0 20px; align-items: baseline }
+h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -.045em; font-weight: 800 }
+.heading span, .subtotal, .hint, .placeholder, .note { color: var(--muted); font-size: 13px }
+dl {
+  display: grid; grid-template-columns: .8fr 1fr 1fr; margin-bottom: 26px; padding-block: 23px;
+  background: var(--primary); color: white; border-radius: 16px;
+}
+dl div { padding-inline: clamp(18px, 3vw, 50px) }
+dl div + div { border-left: 1px solid #ffffff36 }
+dt { color: #c8ded7; font-weight: 600 }
+dd { font-size: clamp(22px, 2.5vw, 33px); font-weight: 750; letter-spacing: -.04em; overflow-wrap: anywhere }
+dl div:last-child dd, dt svg { color: #c6f38a }
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px }
+section { padding: 10px 12px 14px; background: #edf2ef; border-radius: 14px; --accent: #527bc6 }
+section[data-stage=discovery] { --accent: #9766d1 }
+section[data-stage=proposal] { --accent: #d58a26 }
+section[data-stage=won] { --accent: #228669 }
+section.target { outline: 2px dashed var(--accent) }
+section > .row { padding-left: 5px }
+h2 { font-size: 16px; letter-spacing: -.02em; font-weight: 800 }
+i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent) }
+small { font-size: 12px; background: #dfe7e3; border-radius: 6px; padding: 1px 7px }
+.icon { width: 36px; height: 36px; justify-content: center; color: var(--muted); border-radius: 8px }
+.icon:hover { color: var(--primary); background: #dfe7e3 }
+.subtotal { padding-left: 5px; font-weight: 700; margin-bottom: 14px }
+.card {
+  display: block; width: 100%; background: white; border-radius: 11px; text-align: left;
+  border: 1px solid var(--line); padding: 15px; margin-top: 11px; overflow-wrap: anywhere;
+  box-shadow: 0 2px 3px #183f3607;
+}
+.card:hover { border-color: var(--accent); box-shadow: 0 3px 8px #183f3612 }
+.company { font-weight: 650; color: var(--muted); font-size: 12px }
+.company svg { cursor: grab; color: #9daea7 }
+strong { display: block; font-size: 16px; font-weight: 800; margin: 5px 0; letter-spacing: -.025em }
+.note { font-weight: 500; white-space: pre-wrap }
+.amount { border-top: 1px solid #e8eeeb; margin-top: 14px; padding-top: 11px; font-size: 16px; font-weight: 800 }
+.amount svg { color: var(--accent) }
+.placeholder, .empty { padding: 24px 12px; border-radius: 10px; border: 1px dashed #b6c8c0; text-align: center }
+.empty button { text-decoration: underline }
+.hint { text-align: center; margin: 24px 0 40px }
+dialog { width: min(450px, 94vw); border-radius: 18px; border: 0; color: inherit; padding: 24px }
+dialog::backdrop { background: #10292480 }
+form { display: grid; gap: 16px }
+form h2 { font-size: 23px }
+form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; min-width: 0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+textarea { resize: vertical }
+[role=alert] { color: #a02b26 }
+@media (max-width: 1030px) {
+  .board { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media (max-width: 630px) {
+  .wrap { width: 91% }
+  .toolbar { flex-wrap: wrap; gap: 12px; padding: 13px 0 }
+  .search { order: 1; width: 100% }
+  .heading { margin: 20px 0 12px; flex-wrap: wrap }
+  .board { grid-template-columns: minmax(0, 1fr) }
+  dl { display: block; padding: 8px 16px; margin-bottom: 16px }
+  dl div { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0 }
+  dl div + div { border-left: 0; border-top: 1px solid #ffffff26 }
+  dt { flex-shrink: 0 }
+  dd { font-size: 19px }
+  input, select, textarea { font-size: 16px }
+  .icon { height: 44px; width: 44px }
+}
+@media (max-width: 380px) {
+  .pair { grid-template-columns: 1fr }
+  .primary { padding-inline: 12px }
+}
